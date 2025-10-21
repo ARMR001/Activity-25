@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Virtual Recitation</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+      }
+      button {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #218838;
+      }
+      #messages {
+        margin-top: 30px;
+        text-align: left;
+        width: 60%;
+        margin-left: auto;
+        margin-right: auto;
+        border: 1px solid #ccc;
+        padding: 15px;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Virtual Recitation</h1>
+    <button id="raiseHandBtn">Raise Hand</button>
+    <div id="messages"></div>
+
+    <script>
+      const socket = io();
+
+      const messages = document.getElementById("messages");
+      const raiseHandBtn = document.getElementById("raiseHandBtn");
+
+      raiseHandBtn.addEventListener("click", () => {
+        socket.emit("raiseHand");
+      });
+
+      socket.on("message", (msg) => {
+        const p = document.createElement("p");
+        p.textContent = msg;
+        messages.appendChild(p);
+        messages.scrollTop = messages.scrollHeight;
+      });
+    </script>
+  </body>
+</html>
